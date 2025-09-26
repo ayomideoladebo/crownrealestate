@@ -10,6 +10,10 @@ import {
 } from "@/components/ui/card"
 import { Phone } from "lucide-react"
 import { seedDummyPhoneNumbers } from "./actions"
+import { PurchaseDialog } from "./purchase-dialog"
+import { type Database } from "@/types/supabase"
+
+type PhoneNumber = Database["public"]["Tables"]["phone_numbers"]["Row"]
 
 export default async function PhoneNumbersPage() {
   const supabase = createClient()
@@ -52,7 +56,7 @@ export default async function PhoneNumbersPage() {
                 <p className="text-sm text-muted-foreground">per 20 minutes</p>
               </CardContent>
               <CardFooter>
-                <Button className="w-full">Purchase Number</Button>
+                <PurchaseDialog number={number as PhoneNumber} />
               </CardFooter>
             </Card>
           ))}
